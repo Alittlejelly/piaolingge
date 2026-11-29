@@ -1,0 +1,88 @@
+{
+  "item": {
+    "id": "com.nailong.wallet",
+    "restype": "quick_app",
+    "name": "票灵阁",
+    "description": "票灵阁，手环上的票务聚合系统！不管是演唱会票、电影票、火车票···\n统统收入到你的票灵阁！",
+    "preview": [
+      "media/画板 10 副本 2.png",
+      "media/画板 10 副本 4.png",
+      "media/画板 10 副本 3.png"
+    ],
+    "icon": "media/画板 6.png",
+    "cover": "media/画板 1.png",
+    "author": [
+      {
+        "name": "bandbbs_83349",
+        "bindABAccount": true
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "爱发电",
+      "url": "https://ifdian.net/item/e584ea16ebe211f1808452540083324c",
+      "icon": "globe-simple"
+    },
+    {
+      "title": "票灵阁用户交流群",
+      "url": "https://qm.qq.com/q/GwnTUc6MqA",
+      "icon": "globe-simple"
+    }
+  ],
+  "downloads": {
+    "xmrw5": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
+      "versionCode": 100
+    },
+    "xmrw5xring": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
+      "versionCode": 100
+    },
+    "xmrw6": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
+      "versionCode": 100
+    },
+    "xmb10": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
+      "versionCode": 100
+    },
+    "xmb10nfc": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
+      "versionCode": 100
+    },
+    "xmb10p": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
+      "versionCode": 100
+    },
+    "xmb11": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
+      "versionCode": 100
+    },
+    "xmb11nfc": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
+      "versionCode": 100
+    },
+    "xmb9": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
+      "versionCode": 100
+    },
+    "xmb9p": {
+      "version": "1.0.0",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
+      "versionCode": 100
+    }
+  },
+  "ext": {
+    "enableAstroBoxCreatorFeatures": true
+  }
+}
