@@ -32,57 +32,125 @@
   ],
   "downloads": {
     "xmrw5": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmrw5xring": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmrw6": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb10": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb10nfc": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb10p": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb11": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb11nfc": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb9": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0-xmb10.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     },
     "xmb9p": {
-      "version": "1.0.0",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.0.rpk",
-      "versionCode": 100
+      "version": "1.0.1",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
+      "versionCode": 101,
+      "updatelogs": [
+        {
+          "version": "1.0.1",
+          "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
+        }
+      ]
     }
   },
   "ext": {
-    "enableAstroBoxCreatorFeatures": true
+    "enableAstroBoxCreatorFeatures": true,
+    "bundledResources": {
+      "recommended": [
+        {
+          "type": "plugin",
+          "id": "票灵阁推送器"
+        }
+      ]
+    }
   }
 }
