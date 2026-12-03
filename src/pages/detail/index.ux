@@ -1,0 +1,838 @@
+<template>
+  <div class="page" onswipe="onPageSwipe"
+       ontouchstart="onPageTouchStart" ontouchmove="onPageTouchMove" ontouchend="onPageTouchEnd">
+    <!-- 背景：黑 -> 品牌色（设计稿 15:11）。手环不支持 background-image，
+         也没有 CSS linear-gradient，渐变已烘焙进 PNG -->
+    <image class="bg" src="{{bgSrc}}" show="{{!isMusic && !isTravel}}"></image>
+
+    <!-- 演唱会详情（Figma 60:21）：封面大图打底 + 文案压底 -->
+    <div class="concert" show="{{isMusic}}">
+      <image class="concert-cover" src="{{concertCover}}" if="{{concertCover}}"
+             oncomplete="onCoverDone" onerror="onCoverErr"></image>
+      <div class="concert-text">
+        <text class="{{clsConcertName}}">{{concertName}}</text>
+        <text class="{{clsConcertWhen}}">{{concertWhen}}</text>
+        <text class="{{clsConcertInfo}}">{{concertInfo}}</text>
+      </div>
+    </div>
+
+    <div class="{{clsHeader}}">
+      <text class="{{clsTitle}}">票灵阁</text>
+      <text class="{{clsClock}}">{{clock}}</text>
+    </div>
+
+    <!-- 行程票详情（Figma 67:28 Frame10）：#2C323F 信息卡 + 白底乘车码。
+         必须用 if 不能用 show：tv-wrap 是正常流 flex-grow，show=false 仍占位
+         会把取餐码等普通票的详情挤乱 -->
+    <div class="tv-wrap" if="{{isTravel}}">
+      <div class="tv-card">
+        <div class="tv-head">
+          <div class="tv-col">
+            <text class="tv-name">{{tvFrom}}</text>
+            <text class="tv-time">{{tvFromTime}}</text>
+          </div>
+          <div class="tv-mid">
+            <text class="tv-code">{{code}}</text>
+            <image class="tv-arrow" src="{{tvArrowSrc}}"></image>
+            <text class="tv-mid-label">{{tvDur}}</text>
+          </div>
+          <div class="tv-col tv-col-r">
+            <text class="tv-name tv-name-r">{{tvTo}}</text>
+            <text class="tv-time tv-time-r">{{tvToTime}}</text>
+          </div>
+        </div>
+        <div class="tv-div"></div>
+        <div class="tv-foot">
+          <text class="tv-date">{{tvDate}}</text>
+          <text class="tv-meta">{{tvMeta}}</text>
+        </div>
+        <div class="tv-spacer"></div>
+        <div class="tv-qr-box">
+          <qrcode class="tv-qr" value="{{qrValue}}" if="{{hasQr}}"></qrcode>
+          <text class="tv-qr-text" if="{{!hasQr}}">{{code}}</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中部舞台：固定 flex-grow 区域，两个视图绝对定位叠在里面、用 show 切可见性。
+         舞台内部视图（图标/二维码）用 show 不重建；但舞台整体对行程票必须 if——
+         它 flex-grow，show=false 仍占位会和 tv 卡平分屏幕 -->
+    <div class="stage" if="{{!isTravel}}">
+      <!-- 视图 A：大图标（设计稿 15:11） -->
+      <div class="icon-wrap" show="{{!showQr && !isMusic}}">
+        <image class="{{clsIconBig}}" src="{{bigSrc}}"></image>
+      </div>
+
+      <!-- 视图 B：二维码（设计稿 26:13 / 26:19：白色圆角方块即二维码本体）。
+           圆角 mask：白框 overflow:hidden + border-radius，二维码铺在框内。
+           没有真实二维码（hasQr=false）时不渲染 qrcode 节点，避免空值画出一张无效码 -->
+      <div class="qr-wrap" show="{{showQr}}">
+        <div class="{{clsQrFrame}}">
+          <qrcode class="{{clsQr}}" value="{{qrValue}}" if="{{hasQr}}"></qrcode>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer 同理用 if：show=false 仍占正常流高度，行程票时会挤压 tv 卡 -->
+    <div class="footer" if="{{!isMusic && !isTravel}}">
+      <text class="footer-name">{{name}}</text>
+      <text class="footer-code">{{code}}</text>
+      <!-- 26:13 / 36:2：半透明白胶囊 + 20px 白字，提示横滑手势（左滑看码 / 右滑回图标）。
+           只有手机端确实下发了二维码（hasQr）才显示；没有就整颗去掉 -->
+      <div class="footer-pill" if="{{hasQr}}">
+        <text class="footer-hint">{{hint}}</text>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+  /* 铺满实际屏幕：不写死 336x480（同首页，避免非 336:480 比例屏出黑边）。
+     背景图用 object-fit: cover 铺满，比例不符时裁切而不是留边 */
+  .page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    background-color: #000000;
+  }
+
+  .bg {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .header {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    margin-top: 12px;
+    padding-left: 20px;
+    padding-right: 27px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+
+  .header-clock {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+
+  /* 中部舞台：吃掉头部与底部之间的全部空间。
+     两个视图绝对定位叠在同一区域（都从 stage 左上角铺满），
+     用 show 切可见性 —— 节点常驻，footer 不会被重建重排（切换跳动根因） */
+  .stage {
+    position: relative;
+    width: 100%;
+    flex-grow: 1;
+  }
+
+  .icon-wrap {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ================= 演唱会卡（Figma 60:21） ================= */
+
+  /* 按视口铺满（不写死高度，避免 cover 放大裁切） */
+  .concert {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .concert-cover {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    /* 手机端已按屏幕比例裁好并烤入遮罩，这里 1:1 显示即可 */
+    object-fit: fill;
+  }
+
+  .concert-text {
+    position: absolute;
+    left: 20px;
+    /* 56 -> 41：整块文案下移 15px（实机反馈底部留白偏多、文案偏高） */
+    bottom: 41px;
+    width: 296px;
+    flex-direction: column;
+  }
+
+  .concert-name {
+    font-size: 32px;
+    color: #ffffff;
+    lines: 2;
+    text-overflow: ellipsis;
+  }
+
+  .concert-when {
+    font-size: 24px;
+    color: #ffffff;
+    margin-top: 10px;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  .concert-info {
+    font-size: 31px;
+    color: #ffffff;
+    margin-top: 8px;
+    lines: 2;
+    text-overflow: ellipsis;
+  }
+
+  .icon-big {
+    width: 197px;
+    /* 高度跟随舞台：标题两行时舞台会矮一行，固定 230 会顶出舞台压到标题上。
+       object-fit: contain 只在框内等比缩放，不拉伸也不裁切 */
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ================= 行程票详情（Figma 67:28 Frame10） =================
+     正常流排在头部下方（不再绝对定位）：flex-grow 铺满剩余屏幕，
+     左右 12px、底部 12px 边距；白卡乘车码贴底 */
+  .tv-wrap {
+    width: 100%;
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+  }
+
+  .tv-card {
+    width: 100%;
+    flex-grow: 1;
+    background-color: #2c323f;
+    border-radius: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 16px;
+    padding-bottom: 14px;
+    flex-direction: column;
+    /* 白卡是定宽 244：列容器不居中会贴左（实机反馈左右不齐） */
+    align-items: center;
+  }
+
+  .tv-head {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .tv-col {
+    width: 72px;
+    flex-direction: column;
+  }
+
+  .tv-col-r {
+    align-items: flex-end;
+  }
+
+  .tv-name {
+    font-size: 24px;
+    line-height: 30px;
+    color: #ffffff;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  /* 右列地名/时刻右对齐（Vela 不支持后代选择器，独立类） */
+  .tv-name-r {
+    text-align: right;
+  }
+
+  .tv-time {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: bold;
+    color: #ffffff;
+    lines: 1;
+  }
+
+  .tv-time-r {
+    text-align: right;
+  }
+
+  .tv-mid {
+    width: 100px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tv-code {
+    font-size: 20px;
+    line-height: 26px;
+    color: #579dff;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  .tv-arrow {
+    width: 64px;
+    height: 16px;
+  }
+
+  .tv-mid-label {
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    lines: 1;
+  }
+
+  .tv-div {
+    width: 100%;
+    height: 1px;
+    margin-top: 12px;
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .tv-foot {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  /* 信息区与乘车码之间的弹性空隙：把白卡推到卡片底部 */
+  .tv-spacer {
+    width: 100%;
+    flex-grow: 1;
+  }
+
+  .tv-date {
+    font-size: 18px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 0.85);
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  .tv-meta {
+    font-size: 18px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 0.85);
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  /* 乘车码白卡：244x244 圆角 20；有真码画码，没码显示大字票号 */
+  .tv-qr-box {
+    width: 244px;
+    height: 244px;
+    margin-top: 14px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tv-qr {
+    width: 216px;
+    height: 216px;
+    color: #151931;
+    background-color: #ffffff;
+  }
+
+  .tv-qr-text {
+    font-size: 44px;
+    font-weight: bold;
+    color: #151931;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  /* 二维码视图容器：与图标视图叠在 .stage 里，show 切可见性 */
+  .qr-wrap {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* 二维码：设计稿 26:19 的白框即二维码底板。
+     圆角做法（重要）：不要用 overflow:hidden 裁二维码 —— Vela 的子内容圆角裁切
+     没有抗锯齿，裁出来的弧边全是锯齿（实机反馈）。
+     改成"二维码内缩放在白框里"：qrcode 自带白底，方形白角与白框同色无缝融合，
+     圆角轮廓由白框自身的 border-radius 背景渲染（有抗锯齿）。
+     尺寸 240：商家名放大到 40px 后 footer 变高，中部舞台实测只剩 ~256px，
+     260 的框上下溢出被盖住（实机"二维码上下被裁切"）。
+     内缩 7px 白边同时是扫码所需的留白区（quiet zone）。 */
+  .qr-frame {
+    width: 200px;
+    height: 200px;
+    background-color: #ffffff;
+    border-radius: 23px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .qr {
+    width: 188px;
+    height: 188px;
+    color: #151931;
+    background-color: #ffffff;
+  }
+
+  .footer {
+    position: relative;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 14px;
+  }
+
+  /* 名称：设计稿 15:15 基线 35px；现在按需求「字号缩小 + 两行」：
+     43 -> 32px、line-height 34，两行最多占 68（原来是 43），长店名不再被截断。
+     多出来的一行由 stage（flex-grow）让出，底部取餐码/胶囊相对屏幕底边位置不变；
+     二维码框同步 240 -> 200（内嵌 188）以保证舞台变矮后还放得下。 */
+  .footer-name {
+    max-width: 300px;
+    margin-top: 3px;
+    font-size: 32px;
+    line-height: 34px;
+    color: #ffffff;
+    text-align: center;
+    lines: 2;
+    text-overflow: ellipsis;
+  }
+
+  /* 取餐码：设计稿 15:16 33px 居中 y=399.7 */
+  .footer-code {
+    margin-top: 6px;
+    font-size: 33px;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  /* 切换提示：设计稿 36:2 半透明白胶囊 130x33 圆角 26 + 20px 白字 */
+  .footer-pill {
+    margin-top: 8px;
+    width: 130px;
+    height: 33px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 26px;
+  }
+
+  .footer-hint {
+    font-size: 20px;
+    color: #ffffff;
+    text-align: center;
+    lines: 1;
+  }
+
+  /* ===== 宽屏（Redmi Watch 6 432×514）运行时变体 =====
+     designWidth 336 共包，432 宽会放大 1.286 倍 →
+     逻辑高度只剩 514/1.286 ≈ 400px（手环 480）。
+     头部 72 + 底部约 150 后舞台仅剩 ~178px，
+     200 的二维码框也会溢出被裁，所以宽屏必须整体缩小。
+     由 platform.probeDevice 按 screenWidth>=400 追加 -wide 类，窄屏不受影响。
+     必须排在样式块末尾：同优先级下后定义者胜出。 */
+  .header--wide {
+    margin-top: 12px;
+    height: 56px;
+    padding-left: 34px;
+    padding-right: 42px;
+  }
+
+  /* RW6 实机反馈：顶部名称/时钟 36px 太大，缩 10px 再回调 4px → 30px
+     （子元素单独挂 --wide，Vela 不支持后代选择器） */
+  .header-title--wide {
+    font-size: 30px;
+  }
+
+  .header-clock--wide {
+    font-size: 30px;
+  }
+
+  /* RW6 实机反馈：演唱会文案整体缩 5px（32/24/31 → 27/19/26） */
+  .concert-name--wide {
+    font-size: 27px;
+  }
+
+  .concert-when--wide {
+    font-size: 19px;
+  }
+
+  .concert-info--wide {
+    font-size: 26px;
+  }
+
+  /* 宽屏预算（实算）：逻辑高 514×336/432 ≈ 400
+     头部 12+56=68，footer 约 155 → 舞台只剩 ~177px。
+     二维码框取 160（内缩 6px 白边）、图标 154，均留有余量。 */
+  .icon-big--wide {
+    width: 132px;
+    height: 154px;
+  }
+
+  .qr-frame--wide {
+    width: 160px;
+    height: 160px;
+    border-radius: 18px;
+  }
+
+  .qr--wide {
+    width: 148px;
+    height: 148px;
+  }
+</style>
+
+<script>
+  import router from "@system.router"
+  import store from "../../common/store"
+  import { resolveKey, displayName, assetsOf, travelDuration } from "../../common/brands"
+  import device from "@system.device"
+  import { probeDevice } from "../../common/platform"
+  import { IMG_BASE } from "../../common/asset-rev.js"
+
+  /** 封面轮询：800ms 一次、最多 30 次（≈24 秒）。
+      请求走「信箱 → 首页代发」比直发多几秒，几十片大图传输 + 写盘也要十几秒 */
+  const POSTER_POLL_MS = 800
+  const POSTER_POLL_MAX = 30
+  const PLACEHOLDER_DUR = "行程时间"
+  /** 页面横滑判定：横向位移阈值（设计 px）。手指不用划到底，40px 就认 */
+  const SWIPE_MIN_X = 40
+  /** 横向要明显大于纵向，避免斜着点按被当成横滑 */
+  const SWIPE_RATIO = 1.4
+  /** 自算横滑与框架 swipe 的互斥窗口：一次手势只处理一次 */
+  const SWIPE_GUARD_MS = 600
+
+  export default {
+    protected: {
+      id: ""
+    },
+
+    private: {
+      name: "",
+      code: "",
+      qrValue: "",
+      /* 手机端是否下发了真实二维码：决定底部看码提示胶囊显隐、左滑能否切码 */
+      hasQr: false,
+      bgSrc: "",
+      bigSrc: "",
+      /* 演唱会卡（Figma 56:2） */
+      isMusic: false,
+      concertName: "",
+      concertWhen: "",
+      concertInfo: "",
+      concertCover: "",
+      /* 行程票（Figma 67:28） */
+      isTravel: false,
+      tvFrom: "",
+      tvTo: "",
+      tvFromTime: "",
+      tvToTime: "",
+      tvDate: "",
+      tvMeta: "",
+      tvDur: PLACEHOLDER_DUR,
+      tvArrowSrc: "",
+      showQr: false,
+      /* 底部胶囊文案：手势提示（点击不再切视图） */
+      hint: "左滑看二维码",
+      clock: "",
+      /* 宽屏变体类（probeDevice 探测后切换） */
+      clsHeader: "header",
+      clsTitle: "header-title",
+      clsClock: "header-clock",
+      clsConcertName: "concert-name",
+      clsConcertWhen: "concert-when",
+      clsConcertInfo: "concert-info",
+      clsIconBig: "icon-big",
+      clsQrFrame: "qr-frame",
+      clsQr: "qr"
+    },
+
+    onInit() {
+      this.tvArrowSrc = IMG_BASE + "/t_arrow.png"
+      /* 一次探测同时拿到宽屏判断和封面请求尺寸，避免两次 device.getInfo */
+      const self = this
+      this._posterW = 0
+      this._posterH = 0
+      probeDevice(device, function (info) {
+        /* 封面索取宽度封顶 336：
+           RW6 报物理 432×514，手机端按 432 宽压图 → 手环解码位存
+           432×514×4 ≈ 888KB，超 JPEG 解码上限，实机表现"无封面"
+           （10 Pro 报 336×480 = 645KB，正常）。
+           封顶后 RW6 按 336×400 等比索取（537KB，与手环 Pro 同级），
+           <image> 拉伸 1.286x 显示，略软但能出图。
+           注意不能反过来交给手机端缩宽：手机端缩到 336 后，
+           RW6 上 336 物理宽只占屏幕 78%，两侧会露黑边。 */
+        const cap = info.w > 336 ? 336 : info.w
+        self._posterW = cap
+        self._posterH = cap > 0 ? Math.round((info.h * cap) / info.w) : 0
+        if (info.wide) {
+          self.clsHeader = "header header--wide"
+          self.clsTitle = "header-title header-title--wide"
+          self.clsClock = "header-clock header-clock--wide"
+          self.clsConcertName = "concert-name concert-name--wide"
+          self.clsConcertWhen = "concert-when concert-when--wide"
+          self.clsConcertInfo = "concert-info concert-info--wide"
+          self.clsIconBig = "icon-big icon-big--wide"
+          self.clsQrFrame = "qr-frame qr-frame--wide"
+          self.clsQr = "qr qr--wide"
+        }
+      })
+      this._posterHook = (id, uri) => {
+        if (id === this.id) this.concertCover = uri
+      }
+      store.onPoster(this._posterHook)
+      this.tick()
+      this._timer = setInterval(() => this.tick(), 10 * 1000)
+    },
+
+    onShow() {
+      const self = this
+      store.ensureLoaded(function () {
+        self.fill()
+      })
+    },
+
+    onDestroy() {
+      if (this._posterHook) store.offPoster(this._posterHook)
+      if (this._posterTimer) clearInterval(this._posterTimer)
+      if (this._timer) clearInterval(this._timer)
+    },
+
+    tick() {
+      const d = new Date()
+      const h = d.getHours()
+      const m = d.getMinutes()
+      this.clock = (h < 10 ? "0" + h : "" + h) + ":" + (m < 10 ? "0" + m : "" + m)
+    },
+
+    /* 封面 image 组件的加载回调：写盘成功 != 能渲染，internal:// 不支持时走 onerror */
+    onCoverDone(e) {
+      store.dbg("detail_img_ok", { id: this.id, w: e && e.width, h: e && e.height })
+    },
+
+    onCoverErr() {
+      store.dbg("detail_img_err", { id: this.id, src: this.concertCover })
+      /* 解码失败自愈：RW6 旧版按物理 432 宽写的封面超解码上限，文件在盘上
+         但画不出来 —— 不清缓存映射，每次进详情都直接命中坏文件，
+         "无封面"永远修不掉。作废 + 清 concertCover 触发按新尺寸重取 */
+      if (this.concertCover) {
+        store.invalidatePoster(this.id)
+        this.concertCover = ""
+        store.requestPoster(this.id, this._posterW, this._posterH, true)
+        this.startPosterPoll()
+      }
+    },
+
+    /** 轮询封面 uri（跨页上下文只能经 storage 拿到，见 store.posterUriFresh） */
+    startPosterPoll() {
+      if (this._posterTimer) clearInterval(this._posterTimer)
+      let tries = 0
+      const self = this
+      const check = function () {
+        tries++
+        if (tries > POSTER_POLL_MAX) {
+          clearInterval(self._posterTimer)
+          self._posterTimer = null
+          console.log("[detail] poster poll timeout id=" + self.id)
+          store.dbg("detail_poll_timeout", { id: self.id })
+          return
+        }
+        store.posterUriFresh(self.id, function (uri) {
+          if (uri && uri !== self.concertCover) {
+            store.dbg("detail_poll_hit", { id: self.id, uri: uri, try: tries })
+            self.concertCover = uri
+            clearInterval(self._posterTimer)
+            self._posterTimer = null
+          }
+        })
+      }
+      /* 先立即查一次：写盘往往在请求后 1~2 秒内就完成，不必干等第一个周期 */
+      check()
+      this._posterTimer = setInterval(check, POSTER_POLL_MS)
+    },
+
+    fill() {
+      const list = store.list()
+      let item = null
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === this.id) {
+          item = list[i]
+          break
+        }
+      }
+      if (!item) {
+        /* 该票已在首页被删除：退回首页 */
+        const st = router.getState()
+        if (!st || st.name !== "pages/index") router.back({ path: "/pages/index" })
+        return
+      }
+      const a = assetsOf(resolveKey(item.brand))
+      this.name = displayName(item.brand, item.name)
+      this.code = item.code
+      /* 二维码内容来自手机端 payload 的 qr（票的 qrPayload）。
+         没有真二维码时 hasQr=false：不显示切换按钮，也不能切到二维码视图 */
+      this.hasQr = item.hasQr === true
+      this.qrValue = this.hasQr ? item.qr : ""
+      if (!this.hasQr) this.showQr = false
+      this.bgSrc = a.bgSrc
+      this.bigSrc = a.bigSrc
+
+      const isMusic = item.type === "music"
+      this.isMusic = isMusic
+      /* 行程票（火车/飞机）：Figma 67:28 专属版式，数据来自 item.travel */
+      const isTravel = (item.type === "train" || item.type === "flight") && !!item.travel
+      this.isTravel = isTravel
+      if (isTravel) {
+        const tv = item.travel
+        const meta = []
+        if (tv.price) meta.push("¥" + tv.price)
+        if (tv.seat) meta.push(tv.seat)
+        this.tvFrom = tv.from || "出发地"
+        this.tvTo = tv.to || "目的地"
+        this.tvFromTime = tv.fromTime || "--:--"
+        this.tvToTime = tv.toTime || "--:--"
+        this.tvDate = tv.date || ""
+        this.tvMeta = meta.join(" ")
+        /* 行程时间：优先用 App 下发（口径一致）；旧 APK 没发才本地算，算不出回落文案 */
+        this.tvDur = tv.duration || travelDuration(tv.fromTime, tv.toTime) || PLACEHOLDER_DUR
+        this.showQr = false
+      }
+
+      if (isMusic) {
+        this.concertName = this.name
+        /* 手机端 when 现在用 \n 拆"日期/时间"（标准版一行截断）。
+           Pro 屏宽一行放得下，不拆行：把换行符还原成空格单行显示 */
+        this.concertWhen = (item.when || "").replace(/\n/g, " ")
+        this.concertInfo = item.info || ""
+        /* 封面：直接读 storage。内存表在详情页这个新上下文里必然是空的，
+           同步读必落空 → 只能等 800ms 轮询，表现为"每次进来都要加载一会"。
+           命中就是毫秒级，未命中才发请求 + 起轮询 */
+        const self = this
+        const tid = item.id
+        store.posterUriFresh(tid, function (uri) {
+          self.concertCover = uri || ""
+          store.dbg("detail_fill", {
+            id: tid, cached: !!uri, pw: self._posterW || 0, ph: self._posterH || 0
+          })
+          if (!uri) {
+            store.requestPoster(tid, self._posterW, self._posterH)
+            /* 回包只会投递到首页上下文写盘，这里轮询 storage 等落盘后刷新 */
+            self.startPosterPoll()
+          }
+        })
+      } else {
+        this.concertCover = ""
+      }
+
+      this.hint = this.showQr ? "右滑看图标" : "左滑看二维码"
+    },
+
+    /**
+     * 页面横滑：左滑看二维码；右滑先退回图标，再右滑退出详情页。
+     * 点击不切视图（按需求把「查看二维码」由点击改为滑动）。
+     * ⚠️ 框架的 swipe 只在手势结束后才判定（实机感觉"滑完要等一下才退"），
+     * 所以真正干活的是下面三个 touch 回调（按位移即时判定）；
+     * onswipe 保留做兜底，两边共用 _swipeAt 互斥，一次手势只处理一次。
+     */
+    onPageSwipe(evt) {
+      if (this.swipeLocked()) return
+      this._swipeAt = Date.now()
+      const dir = evt && evt.direction
+      if (dir === "left") this.showQrView()
+      else if (dir === "right") this.backOne()
+    },
+
+    /** 同一次手势里自己算的和框架给的只能有一个生效 */
+    swipeLocked() {
+      return Date.now() - (this._swipeAt || 0) < SWIPE_GUARD_MS
+    },
+
+    onPageTouchStart(evt) {
+      const t = evt && evt.touches && evt.touches[0]
+      this._px = t ? t.clientX : 0
+      this._py = t ? t.clientY : 0
+      this._px1 = this._px
+      this._py1 = this._py
+    },
+
+    /** 持续记最新位置：touchend 拿不到坐标时用它兜底 */
+    onPageTouchMove(evt) {
+      const t = evt && evt.touches && evt.touches[0]
+      if (!t) return
+      this._px1 = t.clientX
+      this._py1 = t.clientY
+    },
+
+    /**
+     * 松手即判定，不等框架的 swipe 识别（Pro 实机反馈"侧滑返回有延迟"）。
+     * 只认横着划出去：横向 ≥ SWIPE_MIN_X、明显大于纵向。
+     */
+    onPageTouchEnd(evt) {
+      if (this.swipeLocked()) return
+      const t = (evt && evt.changedTouches && evt.changedTouches[0]) ||
+        (evt && evt.touches && evt.touches[0])
+      const x1 = t ? t.clientX : this._px1
+      const y1 = t ? t.clientY : this._py1
+      const dx = x1 - this._px
+      const dy = y1 - this._py
+      if (!isFinite(dx) || !isFinite(dy)) return
+      if (Math.abs(dx) < SWIPE_MIN_X) return
+      if (Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return
+      this._swipeAt = Date.now()
+      if (dx > 0) this.backOne()
+      else this.showQrView()
+    },
+
+    /** 左滑：切到二维码视图（行程票自带乘车码、演唱会无码，都不切） */
+    showQrView() {
+      if (this.isTravel || this.isMusic || !this.hasQr || this.showQr) return
+      this.showQr = true
+      this.hint = "右滑看图标"
+    },
+
+    /** 右滑：二维码视图先退回图标（与 onBackPress 同序），图标视图退出详情页 */
+    backOne() {
+      if (this.showQr) {
+        this.showQr = false
+        this.hint = "左滑看二维码"
+        return
+      }
+      router.back()
+    },
+
+    onBackPress() {
+      if (this.showQr) {
+        /* 先退回图标视图，再按返回才退出详情页 */
+        this.showQr = false
+        this.hint = "左滑看二维码"
+        return true
+      }
+      return false
+    }
+  }
+</script>

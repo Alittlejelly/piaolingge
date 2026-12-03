@@ -1,0 +1,107 @@
+{
+  "瑞幸": {
+    "key": "luckin",
+    "brand": "#394586",
+    "dark": "#12162B"
+  },
+  "星巴克": {
+    "key": "starbucks",
+    "brand": "#478C79",
+    "dark": "#172D27"
+  },
+  "蜜雪冰城": {
+    "key": "mixue",
+    "brand": "#C62D47",
+    "dark": "#3F0E17"
+  },
+  "霸王茶姬": {
+    "key": "chagee",
+    "brand": "#B83638",
+    "dark": "#3B1112"
+  },
+  "幸运咖": {
+    "key": "lucky",
+    "brand": "#E62727",
+    "dark": "#4A0C0C"
+  },
+  "茶百道": {
+    "key": "chabaidao",
+    "brand": "#5779E2",
+    "dark": "#1C2748"
+  },
+  "沪上阿姨": {
+    "key": "hushang",
+    "brand": "#EE4900",
+    "dark": "#4C1700"
+  },
+  "麦当劳": {
+    "key": "mcd",
+    "brand": "#EE4801",
+    "dark": "#4C1700"
+  },
+  "肯德基": {
+    "key": "kfc",
+    "brand": "#E9464C",
+    "dark": "#4B1618"
+  },
+  "汉堡王": {
+    "key": "bk",
+    "brand": "#F25E19",
+    "dark": "#4D1E08"
+  },
+  "普通饮品": {
+    "key": "drink",
+    "brand": "#B8997A",
+    "dark": "#3B3127"
+  },
+  "普通取餐": {
+    "key": "pickup",
+    "brand": "#D4A88A",
+    "dark": "#44362C"
+  },
+  "普通快递": {
+    "key": "express",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "顺丰": {
+    "key": "sf",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "圆通": {
+    "key": "yto",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "中通": {
+    "key": "zto",
+    "brand": "#9A6B4A",
+    "dark": "#312218"
+  },
+  "申通": {
+    "key": "sto",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "韵达": {
+    "key": "yunda",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "极兔": {
+    "key": "jt",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "邮政": {
+    "key": "ems",
+    "brand": "#996B4A",
+    "dark": "#312218"
+  },
+  "寄存柜": {
+    "key": "locker",
+    "brand": "#D3AB43",
+    "dark": "#443715"
+  }
+}

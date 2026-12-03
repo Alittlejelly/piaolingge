@@ -1,0 +1,20 @@
+{
+  "name": "piaolingge-band",
+  "version": "1.0.0",
+  "description": "票灵阁 · 小米手环Pro 取餐码 rpk（手机端推送取餐码 → 手环展示）",
+  "private": true,
+  "scripts": {
+    "assets": "node tools/sync_assets.mjs",
+    "assets:import": "node tools/import_assets.mjs",
+    "start": "aiot start",
+    "build": "aiot build",
+    "release": "aiot release",
+    "server": "aiot server --watch"
+  },
+  "devDependencies": {
+    "aiot-toolkit": "^2.0.5"
+  },
+  "browserslist": [
+    "chrome 65"
+  ]
+}

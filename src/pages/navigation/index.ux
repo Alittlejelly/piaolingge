@@ -1,0 +1,225 @@
+<template>
+  <div class="page">
+    <!-- 导航页：对照 Figma 47:18
+         标题「导航中」36px 居中 top 20；
+         中央 240x240 指向标（设计稿灰框 = 占位，实装为高德式转向箭头）；
+         底部 36px 信息行 top ~362。
+         RW6（432×514）实机反馈整页溢出：逻辑高只有 514/1.286 ≈ 400px，
+         36 标题 + 32 间距 + 240 箭头 + 36 主行 + 24 副行 ≈ 400 顶到圆角裁切，
+         宽屏探测后整体缩小（-wide 变体，见样式块末尾）。 -->
+    <text class="{{clsTitle}}">导航中</text>
+
+    <image class="{{clsArrow}}" src="{{arrowSrc}}"></image>
+
+    <div class="info">
+      <text class="{{clsMain}}">{{mainText}}</text>
+      <text class="info-sub" if="{{subText}}">{{subText}}</text>
+    </div>
+  </div>
+</template>
+
+<style>
+  .page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    background-color: #000000;
+  }
+
+  .title {
+    margin-top: 20px;
+    font-size: 36px;
+    color: #ffffff;
+    text-align: center;
+    lines: 1;
+  }
+
+  /* 指向标：素材 240x240，显示尺寸 1:1（项目约束） */
+  .arrow {
+    margin-top: 32px;
+    width: 240px;
+    height: 240px;
+  }
+
+  .info {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .info-main {
+    max-width: 320px;
+    font-size: 36px;
+    color: #ffffff;
+    text-align: center;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  .info-sub {
+    margin-top: 6px;
+    max-width: 320px;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.65);
+    text-align: center;
+    lines: 1;
+    text-overflow: ellipsis;
+  }
+
+  /* ===== 宽屏（Redmi Watch 6 432×514）运行时变体 =====
+     逻辑高 ≈400px：整体收 — 标题 28 / 箭头 168 / 主行 28 / 副行 20。
+     纵向预算：12+28+16+168+28+6+20 = 278，上下留足圆角安全区。
+     必须排在样式块末尾（同优先级后定义者胜出）。 */
+  .title--wide {
+    margin-top: 12px;
+    font-size: 28px;
+  }
+
+  .arrow--wide {
+    margin-top: 16px;
+    width: 168px;
+    height: 168px;
+  }
+
+  .info-main--wide {
+    font-size: 28px;
+    max-width: 300px;
+  }
+</style>
+
+<script>
+  import device from "@system.device"
+  import store from "../../common/store"
+  import { probeDevice } from "../../common/platform"
+  import { IMG_BASE } from "../../common/asset-rev"
+
+  /* 常亮是锦上添花：手环固件未必实现了 system.brightness。静态 import 在
+     不支持的设备上会直接抛错、整页脚本挂掉 —— 页面停在初始的
+     "等待导航数据…"（10-31 17:0x 实机症状：手机在导航、手环永远等待）。
+     改带保护的 require：拿不到就跳过常亮，导航显示不受任何影响。 */
+  let brightness = null
+  try {
+    brightness = require("@system.brightness")
+  } catch (e) {
+    console.log("[navi] brightness unavailable: " + e)
+  }
+
+  function keepScreenOn(on) {
+    if (!brightness || !brightness.setKeepScreenOn) return
+    try {
+      brightness.setKeepScreenOn({ keepScreenOn: on, fail: function () {} })
+    } catch (e) {}
+  }
+
+  /**
+   * 高德帧的 title 是指令文本（"左转"/"沿XX路直行"…），按关键词选箭头。
+   * 判断顺序：偏转（前方/偏）先于硬转，掉头最先 —— "向左前方" 含 "左" 但不是左转。
+   */
+  function arrowOf(title) {
+    const t = title || ""
+    if (t.indexOf("掉头") >= 0 || t.indexOf("调头") >= 0) return IMG_BASE + "/navi_uturn.png"
+    if (t.indexOf("前方") >= 0 || t.indexOf("偏左") >= 0) return IMG_BASE + "/navi_slight_left.png"
+    if (t.indexOf("偏右") >= 0) return IMG_BASE + "/navi_slight_right.png"
+    if (t.indexOf("右") >= 0 && t.indexOf("转") >= 0) return IMG_BASE + "/navi_right.png"
+    if (t.indexOf("左") >= 0 && t.indexOf("转") >= 0) return IMG_BASE + "/navi_left.png"
+    return IMG_BASE + "/navi_straight.png"
+  }
+
+  /* 指令帧/状态帧的识别与粘滞在 store.handleNaviFrame 做（那里逐帧可见，
+     页面 2s 轮询 storage 可能恰好只读到状态帧，粘不住）。
+     实机 10-31 15:54：手机通知栏"37米后左转"，手环显示"高德地图持续为您导航"
+     + 直行箭头 —— 高德把指令与状态发在两条交替推送的通知上。 */
+
+  export default {
+    private: {
+      arrowSrc: "",
+      mainText: "等待导航数据…",
+      subText: "",
+      /* 宽屏（RW6）变体类：probeDevice 探测 screenWidth>=400 后切换 */
+      clsTitle: "title",
+      clsArrow: "arrow",
+      clsMain: "info-main"
+    },
+
+    onInit() {
+      /* 导航中屏幕常亮（尽力而为：不支持的设备静默跳过，见文件头注释） */
+      keepScreenOn(true)
+      const self = this
+      probeDevice(device, function (info) {
+        if (!info.wide) return
+        self.clsTitle = "title title--wide"
+        self.clsArrow = "arrow arrow--wide"
+        self.clsMain = "info-main info-main--wide"
+      })
+      /* 通道在本页上下文也建一份：本页的 send（navi_request）实测可用（"拉ok"），
+         但**收**不行 —— Vela 每页独立 JS 上下文，手机回推的帧只投递到首页那份
+         store 实例（实机 10-31 15:41：本页"收0 丢0 拉ok"，票券同步正常）。
+         数据源因此走 storage 轮询：首页收到帧 → persistNaviFrame 落盘 → 本页读。 */
+      store.startLink()
+      this.arrowSrc = IMG_BASE + "/navi_straight.png"
+      this._unsub = store.onNaviFrame(f => this.apply(f))
+      /* 先把已缓存的最新帧画出来（本页上下文缓存 + storage 双来源） */
+      const cached = store.getNaviFrame ? store.getNaviFrame() : null
+      if (cached) this.apply(cached)
+      // 进页面即向手机端拉当前帧；此后每帧由手机端实时推过来
+      store.requestNavi()
+      /* 2s 轮询 storage 取帧（首页落盘的最新帧）；5s 向手机端拉一次当前帧。
+         帧的 title+seq 没变化时 apply 内部去重，不会反复重绘 */
+      this._tickCount = 0
+      this._poll = setInterval(() => {
+        this._tickCount++
+        if (this._tickCount % 5 === 0) store.requestNavi()
+        store.readStoredNaviFrame(f => {
+          /* 新鲜度门槛：storage 里的帧可能是上次导航的残留（active 帧 10 分钟外
+             不再显示为"导航中"，回落等待态）；结束帧不受限，照常显示"导航已结束" */
+          if (f && f.active && Date.now() - f.at > 10 * 60 * 1000) {
+            this.mainText = "等待导航数据…"
+            this.subText = ""
+            this.arrowSrc = IMG_BASE + "/navi_straight.png"
+          } else if (f) {
+            this.apply(f)
+          }
+        })
+      }, 2000)
+    },
+
+    onDestroy() {
+      if (this._unsub) this._unsub()
+      if (this._poll) clearInterval(this._poll)
+      /* 离开导航页恢复系统息屏策略，不让常亮泄漏到其它页面 */
+      keepScreenOn(false)
+    },
+
+    apply(f) {
+      if (!f) return
+      if (!f.active) {
+        // 手机端导航已结束/关闭：给出明确状态，箭头回直行
+        this.mainText = "导航已结束"
+        this.subText = ""
+        this.arrowSrc = IMG_BASE + "/navi_straight.png"
+        return
+      }
+      this.arrowSrc = arrowOf(f.title)
+      /* 主行：距离 + 指令（如「37米后左转」）。
+         实机日志：高德的 title 本身就带距离（"37米后左转"），
+         再加 distance 字段会重复 —— title 已以数字开头就不再拼距离 */
+      let line = f.title || ""
+      if (f.distance && !/^[0-9]/.test(line)) line = f.distance + line
+      /* 状态帧漏到画面上时（超过 store 侧 5 分钟粘滞窗口）不复读文案：
+         有剩余时间/距离就显示剩余量，没有就"导航中" */
+      if (/持续为您导航|正在为您|导航中$/.test(line)) {
+        line = f.duration ? "剩余 " + f.duration : (f.eta ? "预计 " + f.eta : "导航中")
+      }
+      this.mainText = line || "导航中"
+      const subs = []
+      if (f.content && !/正在为您|持续为您/.test(f.content)) subs.push(f.content)
+      if (f.eta) subs.push("预计 " + f.eta)
+      else if (f.duration && /持续为您导航|正在为您|导航中$/.test(f.title || "")) {
+        /* duration 已升级为主行时不再重复出现在副行 */
+      } else if (f.duration) subs.push("剩余 " + f.duration)
+      this.subText = subs.join(" · ")
+    }
+  }
+</script>

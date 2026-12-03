@@ -1,0 +1,4 @@
+https://iot.mi.com/vela/quickapp/zh/guide/framework/template/
+https://iot.mi.com/vela/quickapp/zh/components/
+https://iot.mi.com/vela/quickapp/zh/features/
+请认真阅读这几份开发文档

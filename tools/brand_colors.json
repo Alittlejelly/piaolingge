@@ -1,0 +1,338 @@
+{
+  "中通": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2665,
+    "start": "#9A6B4A",
+    "end": "#312218",
+    "start_rgb": [
+      154,
+      107,
+      74
+    ]
+  },
+  "圆通": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2630,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "寄存柜": {
+    "mode": "RGBA",
+    "size": [
+      273,
+      319
+    ],
+    "alpha": true,
+    "samples": 3798,
+    "start": "#D3AB43",
+    "end": "#443715",
+    "start_rgb": [
+      211,
+      171,
+      67
+    ]
+  },
+  "幸运咖": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 1084,
+    "start": "#E62727",
+    "end": "#4A0C0C",
+    "start_rgb": [
+      230,
+      39,
+      39
+    ]
+  },
+  "星巴克": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 321,
+    "start": "#478C79",
+    "end": "#172D27",
+    "start_rgb": [
+      71,
+      140,
+      121
+    ]
+  },
+  "普通取餐": {
+    "mode": "RGBA",
+    "size": [
+      273,
+      319
+    ],
+    "alpha": true,
+    "samples": 5110,
+    "start": "#D4A88A",
+    "end": "#44362C",
+    "start_rgb": [
+      212,
+      168,
+      138
+    ]
+  },
+  "普通快递": {
+    "mode": "RGBA",
+    "size": [
+      273,
+      319
+    ],
+    "alpha": true,
+    "samples": 2618,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "普通饮品": {
+    "mode": "RGBA",
+    "size": [
+      273,
+      319
+    ],
+    "alpha": true,
+    "samples": 2052,
+    "start": "#B8997A",
+    "end": "#3B3127",
+    "start_rgb": [
+      184,
+      153,
+      122
+    ]
+  },
+  "极兔": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2612,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "汉堡王": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 3391,
+    "start": "#D4A889",
+    "end": "#44362C",
+    "start_rgb": [
+      212,
+      168,
+      137
+    ]
+  },
+  "沪上阿姨": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 1562,
+    "start": "#DBD5C9",
+    "end": "#464440",
+    "start_rgb": [
+      219,
+      213,
+      201
+    ]
+  },
+  "瑞幸": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 1389,
+    "start": "#394586",
+    "end": "#12162B",
+    "start_rgb": [
+      57,
+      69,
+      134
+    ]
+  },
+  "申通": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2592,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "肯德基": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2990,
+    "start": "#D4A889",
+    "end": "#44362C",
+    "start_rgb": [
+      212,
+      168,
+      137
+    ]
+  },
+  "茶百道": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 178,
+    "start": "#5779E2",
+    "end": "#1C2748",
+    "start_rgb": [
+      87,
+      121,
+      226
+    ]
+  },
+  "蜜雪冰城": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 1064,
+    "start": "#C62D47",
+    "end": "#3F0E17",
+    "start_rgb": [
+      198,
+      45,
+      71
+    ]
+  },
+  "邮政": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2642,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "霸王茶姬": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 1990,
+    "start": "#B83638",
+    "end": "#3B1112",
+    "start_rgb": [
+      184,
+      54,
+      56
+    ]
+  },
+  "韵达": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2607,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "顺丰": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2633,
+    "start": "#996B4A",
+    "end": "#312218",
+    "start_rgb": [
+      153,
+      107,
+      74
+    ]
+  },
+  "麦当劳": {
+    "mode": "RGBA",
+    "size": [
+      336,
+      392
+    ],
+    "alpha": true,
+    "samples": 2836,
+    "start": "#D4A88A",
+    "end": "#44362C",
+    "start_rgb": [
+      212,
+      168,
+      138
+    ]
+  }
+}

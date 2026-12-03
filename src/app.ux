@@ -1,0 +1,24 @@
+<script>
+  /**
+   * 应用入口：预载本地取餐码。
+   * 注意：interconnect 的 startLink() 不在这里调用 —— 实机证明 app 上下文里
+   * 创建的实例，getReadyState/send 的回调全部不触发（只有 onmessage 能收到）。
+   * 参考工程（MI Band Pro）同样是在页面 onInit 里 init()。
+   * 编译后本文件会包含 manifest 配置，请勿删除构建工具插入的 /**manifest**\/ 标识。
+   */
+  import store from "./common/store"
+
+  export default {
+    onCreate() {
+      store.ensureLoaded(function (list) {
+        console.log("[app] loaded " + list.length + " pickup code(s)")
+      })
+    },
+
+    onDestroy() {
+      store.teardown()
+    },
+
+    store: store
+  }
+</script>
