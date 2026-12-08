@@ -37,10 +37,14 @@
   ],
   "downloads": {
     "xmrw5": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -48,10 +52,14 @@
       ]
     },
     "xmrw5xring": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -59,10 +67,14 @@
       ]
     },
     "xmrw6": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -70,10 +82,14 @@
       ]
     },
     "xmb10": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -81,10 +97,14 @@
       ]
     },
     "xmb10nfc": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -92,10 +112,14 @@
       ]
     },
     "xmb10p": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -103,10 +127,14 @@
       ]
     },
     "xmb11": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -114,10 +142,14 @@
       ]
     },
     "xmb11nfc": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -125,10 +157,14 @@
       ]
     },
     "xmb9": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1-xmb10.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -136,10 +172,14 @@
       ]
     },
     "xmb9p": {
-      "version": "1.0.1",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.1.rpk",
-      "versionCode": 101,
+      "version": "1.0.2",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
+      "versionCode": 102,
       "updatelogs": [
+        {
+          "version": "1.0.2",
+          "content": "1.优化应用内的流畅度体验\n2.修复标准版打开无内容显示的BUG"
+        },
         {
           "version": "1.0.1",
           "content": "1.修复滑动列表屏幕错位的BUG\n2.优化查看码号的方式\n3.优化码号标题对于长文案的显示样式\n4.修复其余BUG，让RPK更稳定"
@@ -148,6 +188,10 @@
     }
   },
   "ext": {
+    "forceUpdate": {
+      "version": "1.0.2",
+      "strategy": "silent"
+    },
     "enableAstroBoxCreatorFeatures": true,
     "bundledResources": {
       "recommended": [
