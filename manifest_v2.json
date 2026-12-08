@@ -188,10 +188,6 @@
     }
   },
   "ext": {
-    "forceUpdate": {
-      "version": "1.0.2",
-      "strategy": "silent"
-    },
     "enableAstroBoxCreatorFeatures": true,
     "bundledResources": {
       "recommended": [
