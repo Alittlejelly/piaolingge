@@ -37,9 +37,9 @@
   ],
   "downloads": {
     "xmrw5": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -52,9 +52,9 @@
       ]
     },
     "xmrw5xring": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -67,9 +67,9 @@
       ]
     },
     "xmrw6": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -82,9 +82,9 @@
       ]
     },
     "xmb10": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -97,9 +97,9 @@
       ]
     },
     "xmb10nfc": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -112,9 +112,9 @@
       ]
     },
     "xmb10p": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -127,9 +127,9 @@
       ]
     },
     "xmb11": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -142,9 +142,9 @@
       ]
     },
     "xmb11nfc": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -157,9 +157,9 @@
       ]
     },
     "xmb9": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2-xmb10.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3-xmrw5xring.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
@@ -172,9 +172,9 @@
       ]
     },
     "xmb9p": {
-      "version": "1.0.2",
-      "file_name": "downloads/com.nailong.wallet.release.1.0.2.rpk",
-      "versionCode": 102,
+      "version": "1.0.3",
+      "file_name": "downloads/com.nailong.wallet.release.1.0.3.rpk",
+      "versionCode": 103,
       "updatelogs": [
         {
           "version": "1.0.2",
